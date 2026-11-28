@@ -40,11 +40,17 @@ def text_of(pdf):
     return r.stdout.decode("utf-8", "replace")
 
 
-def parse(txt):
-    head = re.search(r"Selected Statistics,?\s*Fiscal Year \(FY\)\s*(\d{4})\s*Q(\d)", txt, re.I)
+def parse(txt, source_name=""):
+    head = re.search(r"Selected Statistics,?\s*Fiscal Year \(FY\)\s*(\d{4})(?:\s*Q(\d))?", txt, re.I)
     if not head:
-        raise ValueError("没找到「Selected Statistics, Fiscal Year (FY) nnnn Qn」标题，官方可能改版")
-    fy, quarter = int(head.group(1)), "Q" + head.group(2)
+        raise ValueError("没找到「Selected Statistics, Fiscal Year (FY) nnnn」标题，官方可能改版")
+    fy = int(head.group(1))
+    quarter = ("Q" + head.group(2)) if head.group(2) else ""
+    if not quarter:
+        # 年终文件标题只写 FY 2026、不写 Q4，从文件名补季度
+        mq = re.search(r"_Q(\d)\.pdf$", source_name or "", re.I)
+        if mq:
+            quarter = "Q" + mq.group(1)
 
     # Applications Received：一行五个数（FY 合计 + Q1..Q4）+ 同比
     # 注意：PDF 是左右两栏排版，pdftotext 会把右栏的 Top 10 表格拼在同一行末尾，
@@ -83,6 +89,10 @@ def parse(txt):
     sr = re.search(r"\((\d+)\)\s*case[s]? pending for\s+supervised recruitment", txt, re.I)
     audit_n = n(audit.group(1)) if audit else None
     sr_n = n(sr.group(1)) if sr else None
+    # 年终 PDF 会把两者合并写："zero (0) cases pending for audit and supervised recruitment."
+    if audit_n is None and sr_n is None and re.search(
+            r"zero\s+\(0\)\s*cases? pending for audit and supervised recruitment", txt, re.I):
+        audit_n = sr_n = 0
     known = sum(v for v in (audit_n, sr_n) if v is not None)
     backlog = {"total": total_remaining, "as_of": as_of, "audit": audit_n,
                "supervised_recruitment": sr_n, "other_in_review": total_remaining - known}
@@ -102,7 +112,7 @@ def main():
     pdf = Path(sys.argv[1])
     if not pdf.exists():
         sys.exit("找不到文件：%s" % pdf)
-    doc = parse(text_of(pdf))
+    doc = parse(text_of(pdf), pdf.name)
     doc["source_pdf"] = pdf.name
     doc["parsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.parent.mkdir(parents=True, exist_ok=True)
