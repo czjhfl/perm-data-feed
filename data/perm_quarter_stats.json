@@ -1,53 +1,53 @@
 {
  "schema": 1,
  "fiscal_year": 2026,
- "quarter": "Q3",
- "as_of": "2026-06-30",
+ "quarter": "Q4",
+ "as_of": "2026-09-30",
  "received": {
-  "fy": 82234,
+  "fy": 110809,
   "Q1": 30757,
   "Q2": 24604,
-  "Q3": 26873,
-  "Q4": null,
-  "change_from_prior_fy_pct": -1.8
+  "Q3": 26872,
+  "Q4": 28576,
+  "change_from_prior_fy_pct": -6.0
  },
  "processed": {
   "certified": {
-   "fy": 104028,
+   "fy": 159277,
    "Q1": 16199,
-   "Q2": 39018,
-   "Q3": 48811,
-   "Q4": null
+   "Q2": 39017,
+   "Q3": 48801,
+   "Q4": 55260
   },
   "denied": {
-   "fy": 3879,
-   "Q1": 533,
-   "Q2": 1246,
-   "Q3": 2100,
-   "Q4": null
+   "fy": 5615,
+   "Q1": 537,
+   "Q2": 1258,
+   "Q3": 1795,
+   "Q4": 2025
   },
   "withdrawn": {
-   "fy": 4643,
-   "Q1": 1377,
+   "fy": 6187,
+   "Q1": 1376,
    "Q2": 1576,
-   "Q3": 1690,
-   "Q4": null
+   "Q3": 1689,
+   "Q4": 1546
   },
   "total": {
-   "fy": 112550,
-   "Q1": 18109,
-   "Q2": 41840,
-   "Q3": 52601,
-   "Q4": null
+   "fy": 171079,
+   "Q1": 18112,
+   "Q2": 41851,
+   "Q3": 52285,
+   "Q4": 58831
   }
  },
  "backlog": {
-  "total": 120429,
-  "as_of": "2026-06-30",
-  "audit": 0,
-  "supervised_recruitment": 1,
-  "other_in_review": 120428
+  "total": 90121,
+  "as_of": "2026-09-30",
+  "audit": null,
+  "supervised_recruitment": null,
+  "other_in_review": 90121
  },
- "source_pdf": "PERM_Selected_Statistics_FY2026_Q3.pdf",
- "parsed_at": "2026-10-01T10:53:41Z"
+ "source_pdf": "PERM_Selected_Statistics_FY2026_Q4.pdf",
+ "parsed_at": "2026-11-28T14:01:36Z"
 }
