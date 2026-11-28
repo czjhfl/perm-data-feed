@@ -32,10 +32,15 @@ OUT_DIR = Path(__file__).resolve().parent.parent / "data"
 STATS_FILE = OUT_DIR / "perm_case_stats.json"
 STATUS_FILE = OUT_DIR / "perm_status.json"
 
+# 逐案面板只写在本机 tools/state/ 下，用于季度之间做差分。**绝不进 GitHub 仓库、绝不进站点**：
+# 披露表本身是公开的，但把它整理成可按雇主/案号检索的库会造成实际伤害，也没那个必要。
+PANEL_DIR = Path(__file__).resolve().parent.parent.parent / "tools" / "state"
+
 # 跨财年的列名变体（参考同类实现 + 官方记录布局）
 RECEIVED_COLS = ["RECEIVED_DATE", "CASE_RECEIVED_DATE", "CASE_RECEIVED", "RECEIVED"]
 DECISION_COLS = ["DECISION_DATE", "CASE_DECISION_DATE", "DECISION"]
 STATUS_COLS = ["CASE_STATUS", "STATUS", "DECISION"]
+CASE_COLS = ["CASE_NUMBER", "CASE_NUM", "CASE_ID", "CASEID"]
 EMPLOYER_COLS = ["EMP_BUSINESS_NAME", "EMP_TRADE_NAME", "EMPLOYER_NAME", "EMPLOYER", "EMPLOYER_NAME_AS"]
 PROGRAM_COLS = ["PROGRAM", "CASE_TYPE", "PROGRAM_NAME"]
 
@@ -140,6 +145,31 @@ def quantile(vals, q):
     return int(vals[idx])
 
 
+def panel_tag(source_name):
+    m = re.search(r"FY(\d{4})(?:_Q(\d))?", source_name or "")
+    return ("FY%s_Q%s" % (m.group(1), m.group(2))) if m and m.group(2) else \
+           ("FY%s" % m.group(1) if m else "unknown")
+
+
+def write_panel(df, case, received, decision, status, source_name):
+    """把 (案号, 收到日, 裁决日, 状态) 落到本机 tools/state/，供下一季差分用。"""
+    import gzip
+    if not case:
+        log("没有案号列，跳过逐案面板（季度差分将不可用）")
+        return None
+    rows = []
+    for cn, rd, dd, st in zip(df[case].astype(str), df[received], df[decision],
+                              df[status].astype(str)):
+        rows.append([cn.strip(), day_of(rd), day_of(dd), st.strip().lower()])
+    PANEL_DIR.mkdir(parents=True, exist_ok=True)
+    out = PANEL_DIR / ("perm_panel_%s.json.gz" % panel_tag(source_name))
+    with gzip.open(out, "wt", encoding="utf-8") as fh:
+        json.dump({"tag": panel_tag(source_name), "source": source_name, "rows": rows}, fh,
+                  ensure_ascii=False, separators=(",", ":"))
+    log("逐案面板（仅本机）%s：%d 行" % (out, len(rows)))
+    return out
+
+
 def aggregate(xlsx_bytes: bytes, source_name: str) -> dict:
     global pd
     import pandas as pd
@@ -150,6 +180,7 @@ def aggregate(xlsx_bytes: bytes, source_name: str) -> dict:
     cols = list(df.columns)
     received, decision, status = pick(cols, RECEIVED_COLS), pick(cols, DECISION_COLS), pick(cols, STATUS_COLS)
     employer, program = pick(cols, EMPLOYER_COLS), pick(cols, PROGRAM_COLS)
+    case = pick(cols, CASE_COLS)
     if not (received and decision and status):
         raise ValueError("列名没认出来，前 12 列=%s" % cols[:12])
     log("列名：received=%s decision=%s status=%s employer=%s program=%s"
@@ -238,6 +269,8 @@ def aggregate(xlsx_bytes: bytes, source_name: str) -> dict:
         daily_rec[day_of(row[received])] += 1
     recent_days = sorted({d for d in daily_dec if d})[-45:]
 
+    write_panel(df, case, received, decision, status, source_name)
+
     return {
         "schema": 1,
         "generated_at": now_iso(),
@@ -245,7 +278,7 @@ def aggregate(xlsx_bytes: bytes, source_name: str) -> dict:
         "rows_total": int(total_rows),
         "rows_decided": int(len(decided)),
         "columns": {"received": received, "decision": decision, "status": status,
-                    "employer": employer, "program": program},
+                    "employer": employer, "program": program, "case": case},
         "by_decision_month": by_decision,
         "by_submit_month": by_submit,
         "letter_progress": letter_rows,
