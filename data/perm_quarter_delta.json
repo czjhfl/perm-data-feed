@@ -1,0 +1,368 @@
+{
+ "schema": 1,
+ "generated_at": "2026-11-28T14:03:17Z",
+ "prev_tag": "FY2026_Q3",
+ "cur_tag": "FY2026_Q4",
+ "prev_source": "PERM_Disclosure_Data_FY2026_Q3.xlsx",
+ "cur_source": "PERM_Disclosure_Data_FY2026_Q4.xlsx",
+ "prev_rows": 112550,
+ "cur_rows": 171079,
+ "newly_decided_total": 58949,
+ "new_by_decision_month": [
+  {
+   "month": "2025-11",
+   "total": 3,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 3,
+   "withdrawn": 0,
+   "medianDays": 495,
+   "merits": {
+    "n": 3,
+    "p25Days": 490,
+    "medianDays": 495,
+    "p75Days": 525
+   }
+  },
+  {
+   "month": "2025-12",
+   "total": 1,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 1,
+   "withdrawn": 0,
+   "medianDays": 509,
+   "merits": {
+    "n": 1,
+    "p25Days": 509,
+    "medianDays": 509,
+    "p75Days": 509
+   }
+  },
+  {
+   "month": "2026-01",
+   "total": 3,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 3,
+   "withdrawn": 0,
+   "medianDays": 525,
+   "merits": {
+    "n": 3,
+    "p25Days": 524,
+    "medianDays": 525,
+    "p75Days": 527
+   }
+  },
+  {
+   "month": "2026-02",
+   "total": 10,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 10,
+   "withdrawn": 0,
+   "medianDays": 511,
+   "merits": {
+    "n": 10,
+    "p25Days": 505,
+    "medianDays": 511,
+    "p75Days": 512
+   }
+  },
+  {
+   "month": "2026-03",
+   "total": 4,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 4,
+   "withdrawn": 0,
+   "medianDays": 500,
+   "merits": {
+    "n": 4,
+    "p25Days": 499,
+    "medianDays": 500,
+    "p75Days": 500
+   }
+  },
+  {
+   "month": "2026-04",
+   "total": 2,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 2,
+   "withdrawn": 0,
+   "medianDays": 506,
+   "merits": {
+    "n": 2,
+    "p25Days": 503,
+    "medianDays": 506,
+    "p75Days": 510
+   }
+  },
+  {
+   "month": "2026-05",
+   "total": 3,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 3,
+   "withdrawn": 0,
+   "medianDays": 471,
+   "merits": {
+    "n": 3,
+    "p25Days": 450,
+    "medianDays": 471,
+    "p75Days": 497
+   }
+  },
+  {
+   "month": "2026-06",
+   "total": 102,
+   "certified": 0,
+   "certifiedExpired": 0,
+   "denied": 102,
+   "withdrawn": 0,
+   "medianDays": 690,
+   "merits": {
+    "n": 102,
+    "p25Days": 669,
+    "medianDays": 690,
+    "p75Days": 708
+   }
+  },
+  {
+   "month": "2026-07",
+   "total": 18949,
+   "certified": 17551,
+   "certifiedExpired": 0,
+   "denied": 795,
+   "withdrawn": 603,
+   "medianDays": 369,
+   "merits": {
+    "n": 18346,
+    "p25Days": 358,
+    "medianDays": 370,
+    "p75Days": 377
+   }
+  },
+  {
+   "month": "2026-08",
+   "total": 20963,
+   "certified": 19867,
+   "certifiedExpired": 0,
+   "denied": 610,
+   "withdrawn": 486,
+   "medianDays": 335,
+   "merits": {
+    "n": 20477,
+    "p25Days": 329,
+    "medianDays": 335,
+    "p75Days": 347
+   }
+  },
+  {
+   "month": "2026-09",
+   "total": 18909,
+   "certified": 17840,
+   "certifiedExpired": 0,
+   "denied": 619,
+   "withdrawn": 450,
+   "medianDays": 302,
+   "merits": {
+    "n": 18459,
+    "p25Days": 297,
+    "medianDays": 302,
+    "p75Days": 305
+   }
+  }
+ ],
+ "new_by_receipt_month": [
+  {
+   "month": "2023-07",
+   "decided": 1,
+   "lastDecidedReceived": "2023-07-11"
+  },
+  {
+   "month": "2024-03",
+   "decided": 1,
+   "lastDecidedReceived": "2024-03-14"
+  },
+  {
+   "month": "2024-04",
+   "decided": 6,
+   "lastDecidedReceived": "2024-04-29"
+  },
+  {
+   "month": "2024-05",
+   "decided": 9,
+   "lastDecidedReceived": "2024-05-31"
+  },
+  {
+   "month": "2024-06",
+   "decided": 79,
+   "lastDecidedReceived": "2024-06-30"
+  },
+  {
+   "month": "2024-07",
+   "decided": 77,
+   "lastDecidedReceived": "2024-07-31"
+  },
+  {
+   "month": "2024-08",
+   "decided": 68,
+   "lastDecidedReceived": "2024-08-30"
+  },
+  {
+   "month": "2024-09",
+   "decided": 94,
+   "lastDecidedReceived": "2024-09-30"
+  },
+  {
+   "month": "2024-10",
+   "decided": 169,
+   "lastDecidedReceived": "2024-10-31"
+  },
+  {
+   "month": "2024-11",
+   "decided": 131,
+   "lastDecidedReceived": "2024-11-30"
+  },
+  {
+   "month": "2024-12",
+   "decided": 53,
+   "lastDecidedReceived": "2024-12-30"
+  },
+  {
+   "month": "2025-01",
+   "decided": 19,
+   "lastDecidedReceived": "2025-01-31"
+  },
+  {
+   "month": "2025-02",
+   "decided": 44,
+   "lastDecidedReceived": "2025-02-28"
+  },
+  {
+   "month": "2025-03",
+   "decided": 153,
+   "lastDecidedReceived": "2025-03-31"
+  },
+  {
+   "month": "2025-04",
+   "decided": 422,
+   "lastDecidedReceived": "2025-04-30"
+  },
+  {
+   "month": "2025-05",
+   "decided": 630,
+   "lastDecidedReceived": "2025-05-31"
+  },
+  {
+   "month": "2025-06",
+   "decided": 5643,
+   "lastDecidedReceived": "2025-06-30"
+  },
+  {
+   "month": "2025-07",
+   "decided": 9290,
+   "lastDecidedReceived": "2025-07-31"
+  },
+  {
+   "month": "2025-08",
+   "decided": 9308,
+   "lastDecidedReceived": "2025-08-31"
+  },
+  {
+   "month": "2025-09",
+   "decided": 13212,
+   "lastDecidedReceived": "2025-09-30"
+  },
+  {
+   "month": "2025-10",
+   "decided": 283,
+   "lastDecidedReceived": "2025-10-31"
+  },
+  {
+   "month": "2025-11",
+   "decided": 13124,
+   "lastDecidedReceived": "2025-11-30"
+  },
+  {
+   "month": "2025-12",
+   "decided": 4243,
+   "lastDecidedReceived": "2025-12-31"
+  },
+  {
+   "month": "2026-01",
+   "decided": 154,
+   "lastDecidedReceived": "2026-01-30"
+  },
+  {
+   "month": "2026-02",
+   "decided": 172,
+   "lastDecidedReceived": "2026-02-28"
+  },
+  {
+   "month": "2026-03",
+   "decided": 212,
+   "lastDecidedReceived": "2026-03-31"
+  },
+  {
+   "month": "2026-04",
+   "decided": 206,
+   "lastDecidedReceived": "2026-04-30"
+  },
+  {
+   "month": "2026-05",
+   "decided": 366,
+   "lastDecidedReceived": "2026-05-29"
+  },
+  {
+   "month": "2026-06",
+   "decided": 186,
+   "lastDecidedReceived": "2026-06-30"
+  },
+  {
+   "month": "2026-07",
+   "decided": 253,
+   "lastDecidedReceived": "2026-07-31"
+  },
+  {
+   "month": "2026-08",
+   "decided": 197,
+   "lastDecidedReceived": "2026-08-31"
+  },
+  {
+   "month": "2026-09",
+   "decided": 144,
+   "lastDecidedReceived": "2026-09-30"
+  }
+ ],
+ "status_changes": {
+  "total": 40491,
+  "certification_expired": 40481,
+  "substantive": 10,
+  "transitions": [
+   {
+    "from_to": "certified → certified - expired",
+    "count": 40481,
+    "kind": "expiry"
+   },
+   {
+    "from_to": "certified → withdrawn",
+    "count": 7,
+    "kind": "substantive"
+   },
+   {
+    "from_to": "denied → certified",
+    "count": 2,
+    "kind": "substantive"
+   },
+   {
+    "from_to": "withdrawn → denied",
+    "count": 1,
+    "kind": "substantive"
+   }
+  ]
+ },
+ "note": "差分口径：本季文件里有、上季文件里没有的案号 = 这个季度新作出的裁决。跨财年不适用（每份文件只覆盖本财年）。官方会在后续季度小幅修订旧案，所以差分总数可能与官方公布的该季合计相差几十到几百件，这是后补/改判/撤除造成的，不是计算错误。"
+}
